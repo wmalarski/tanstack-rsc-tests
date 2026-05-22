@@ -13,3 +13,9 @@ body,
 body {
   margin: 0;
 }
+
+@plugin "daisyui" {
+  themes:
+    corporate --default,
+    business --prefersdark;
+}
