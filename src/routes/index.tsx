@@ -1,14 +1,31 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { SignInForm } from "#/modules/auth/sign-in-form";
+import { TodoList } from "#/modules/dashboard/todo-list";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { createServerFn } from "@tanstack/react-start";
+import { renderServerComponent } from "@tanstack/react-start/rsc";
 
-export const Route = createFileRoute("/")({ component: Home });
+const getGreeting = createServerFn().handler(async () => {
+  const Renderable = await renderServerComponent(<TodoList />);
+  return { Renderable };
+});
 
-function Home() {
+export const Route = createFileRoute("/")({
+  component: HomePage,
+  loader: async () => {
+    const { Renderable } = await getGreeting();
+    return { Greeting: Renderable };
+  },
+});
+
+function HomePage() {
+  const { Greeting } = Route.useLoaderData();
+
   return (
     <div className="p-8">
       <h1 className="text-4xl font-bold">Welcome to TanStack Start</h1>
-      <p className="mt-4 text-lg">
-        Edit <code>src/routes/index.tsx</code> to get started.
-      </p>
+      <SignInForm />
+      <Link to="/dashboard">Dashboard</Link>
+      <div>{Greeting}</div>
     </div>
   );
 }
