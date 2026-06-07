@@ -4,8 +4,6 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 
-// import PostHogProvider from "../integrations/posthog/provider";
-
 import appCss from "../styles.css?url";
 
 import type { QueryClient } from "@tanstack/react-query";
@@ -45,7 +43,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {/* <PostHogProvider> */}
         {children}
         <TanStackDevtools
           config={{
@@ -59,7 +56,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             TanStackQueryDevtools,
           ]}
         />
-        {/* </PostHogProvider> */}
         <Scripts />
       </body>
     </html>

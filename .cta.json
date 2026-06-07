@@ -16,5 +16,5 @@
   "routerOnly": false,
   "version": 1,
   "framework": "react",
-  "chosenAddOns": ["cloudflare", "drizzle", "tanstack-query", "posthog", "store"]
+  "chosenAddOns": ["cloudflare", "drizzle", "tanstack-query", "store"]
 }
