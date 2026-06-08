@@ -1,16 +1,12 @@
 import type { FunctionComponent } from "react";
-import { getTodos } from "./data-access";
-
-const size = 5;
+import { getTodos, type GetTodosArgs } from "./data-access";
 
 type TodoListFragmentProps = {
-  start: number;
+  args: GetTodosArgs;
 };
 
-export const TodoListFragment: FunctionComponent<TodoListFragmentProps> = async ({ start }) => {
-  const todos = await getTodos({ size, start });
-
-  console.log("TodoList", todos);
+export const TodoListFragment: FunctionComponent<TodoListFragmentProps> = async ({ args }) => {
+  const todos = await getTodos(args);
 
   return (
     <>

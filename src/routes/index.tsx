@@ -8,7 +8,9 @@ import * as v from "valibot";
 const getTodoListFragment = createServerFn()
   .inputValidator(v.object({ start: v.number() }))
   .handler(async ({ data }) => {
-    const Renderable = await renderServerComponent(<TodoListFragment start={data.start} />);
+    const Renderable = await renderServerComponent(
+      <TodoListFragment args={{ ...data, size: 5 }} />,
+    );
     return { Renderable };
   });
 
