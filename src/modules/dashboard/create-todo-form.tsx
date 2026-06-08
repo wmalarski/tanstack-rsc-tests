@@ -3,7 +3,7 @@ import { useState, type ComponentProps, type FunctionComponent } from "react";
 import { pushTodoMutationOptions } from "./options-factories";
 import * as v from "valibot";
 import { pushTodoSchema } from "./data-access";
-import { decode } from "decode-formdata";
+import { decodeSchema } from "#/integrations/forms/validation";
 
 export const CreateTodoForm: FunctionComponent = () => {
   const mutation = useMutation(pushTodoMutationOptions());
@@ -15,15 +15,7 @@ export const CreateTodoForm: FunctionComponent = () => {
     setIdCounter((current) => current + 1);
 
     const formData = new FormData(event.currentTarget);
-
-    const result = v.safeParse(
-      v.pipe(
-        v.any(),
-        v.transform((input) => decode(input)),
-        pushTodoSchema,
-      ),
-      formData,
-    );
+    const result = v.safeParse(decodeSchema(pushTodoSchema), formData);
 
     if (!result.success) {
       return;
