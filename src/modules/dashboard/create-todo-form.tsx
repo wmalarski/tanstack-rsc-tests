@@ -1,26 +1,41 @@
 import { useMutation } from "@tanstack/react-query";
-import { useRef, type ComponentProps, type FunctionComponent } from "react";
+import { useState, type ComponentProps, type FunctionComponent } from "react";
 import { pushTodoMutationOptions } from "./options-factories";
+import * as v from "valibot";
+import { pushTodoSchema } from "./data-access";
+import { decode } from "decode-formdata";
 
 export const CreateTodoForm: FunctionComponent = () => {
   const mutation = useMutation(pushTodoMutationOptions());
 
-  const counterRef = useRef(0);
+  const [idCounter, setIdCounter] = useState(0);
 
   const onSubmit: ComponentProps<"form">["onSubmit"] = (event) => {
     event.preventDefault();
+    setIdCounter((current) => current + 1);
 
     const formData = new FormData(event.currentTarget);
 
-    mutation.mutate({
-      id: String(counterRef.current++),
-      text: formData.get("text") as string,
-    });
+    const result = v.safeParse(
+      v.pipe(
+        v.any(),
+        v.transform((input) => decode(input)),
+        pushTodoSchema,
+      ),
+      formData,
+    );
+
+    if (!result.success) {
+      return;
+    }
+
+    mutation.mutate(result.output);
   };
 
   return (
     <div>
       <form onSubmit={onSubmit}>
+        <input type="hidden" name="id" value={idCounter} />
         <label>
           New todo
           <input name="text" />
