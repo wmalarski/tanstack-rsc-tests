@@ -9,10 +9,10 @@ import { SubmitButton } from "#/integrations/forms/submit-button";
 export const CreateTodoForm: FunctionComponent = () => {
   const mutation = useMutation(pushTodoMutationOptions());
 
-  const [idCounter, setIdCounter] = useState(0);
+  const [idCounter, setIdCounter] = useState(() => crypto.randomUUID());
 
   const onSubmit: ComponentProps<"form">["action"] = async (formData) => {
-    setIdCounter((current) => current + 1);
+    setIdCounter(crypto.randomUUID());
 
     const result = v.safeParse(transformFormData(pushTodoSchema), formData);
 

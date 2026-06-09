@@ -1,5 +1,10 @@
 import { TodoListFragment } from "#/modules/dashboard/todo-list-fragment";
-import { mutationOptions, QueryClient, queryOptions } from "@tanstack/react-query";
+import {
+  infiniteQueryOptions,
+  mutationOptions,
+  QueryClient,
+  queryOptions,
+} from "@tanstack/react-query";
 import {
   getTodosSchema,
   pushTodo,
@@ -20,30 +25,45 @@ const getTodoListFragmentServerFunction = createServerFn()
   .validator(getTodosSchema)
   .handler(async ({ data }) => {
     const Renderable = await renderServerComponent(<TodoListFragment args={data} />);
-    return { Renderable };
+    return { Renderable, args: data };
   });
 
 export const getTodosListFragmentQueryOptions = (args: GetTodosArgs) => {
   return queryOptions({
     queryKey: ["getTodosListFragment", args] as const,
     structuralSharing: false,
-    queryFn: async (context) => {
-      console.log("[getTodosListFragment]", context.queryKey, context.pageParam);
-      const result = await getTodoListFragmentServerFunction({
+    queryFn: (context) =>
+      getTodoListFragmentServerFunction({
         data: context.queryKey[1],
         signal: context.signal,
-      });
-      console.log("[Renderable]", result);
-      return result.Renderable;
-    },
+      }),
+  });
+};
+
+export const getTodosListFragmentInfiniteQueryOptions = () => {
+  return infiniteQueryOptions({
+    getNextPageParam: (_page, _allPages, lastPageParam) => lastPageParam + 5,
+    initialPageParam: 0,
+    queryKey: ["getTodosListFragmentInfinite"] as const,
+    structuralSharing: false,
+    queryFn: async (context) =>
+      getTodoListFragmentServerFunction({
+        data: { size: 5, start: context.pageParam },
+        signal: context.signal,
+      }),
   });
 };
 
 const invalidateGetTodosListFragmentQuery = (client: QueryClient) => {
   const options = getTodosListFragmentQueryOptions({ size: 0, start: 0 });
   const queryKey = options.queryKey.slice(0, 1);
-  console.log("[queryKey]", queryKey);
-  return client.invalidateQueries({ queryKey });
+
+  const options2 = getTodosListFragmentInfiniteQueryOptions();
+
+  return Promise.all([
+    client.invalidateQueries({ queryKey }),
+    client.invalidateQueries({ queryKey: options2.queryKey }),
+  ]);
 };
 
 const pushTodoServerFunction = createServerFn({ method: "POST" })
