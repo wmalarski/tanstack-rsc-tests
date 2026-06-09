@@ -1,4 +1,4 @@
-import { TodoListFragment } from "#/modules/dashboard/todo-list";
+import { TodoListFragment } from "#/modules/dashboard/todo-list-fragment";
 import { mutationOptions, QueryClient, queryOptions } from "@tanstack/react-query";
 import {
   getTodosSchema,
@@ -17,7 +17,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { renderServerComponent } from "@tanstack/react-start/rsc";
 
 const getTodoListFragmentServerFunction = createServerFn()
-  .inputValidator(getTodosSchema)
+  .validator(getTodosSchema)
   .handler(async ({ data }) => {
     const Renderable = await renderServerComponent(<TodoListFragment args={data} />);
     return { Renderable };
@@ -37,7 +37,7 @@ const invalidateGetTodosListFragmentQuery = (client: QueryClient) => {
 };
 
 const pushTodoServerFunction = createServerFn({ method: "POST" })
-  .inputValidator(pushTodoSchema)
+  .validator(pushTodoSchema)
   .handler(({ data }) => pushTodo(data));
 
 export const pushTodoMutationOptions = () => {
@@ -49,7 +49,7 @@ export const pushTodoMutationOptions = () => {
 };
 
 const removeTodoServerFunction = createServerFn({ method: "POST" })
-  .inputValidator(removeTodoSchema)
+  .validator(removeTodoSchema)
   .handler(({ data }) => removeTodo(data));
 
 export const removeTodoMutationOptions = () => {
@@ -61,7 +61,7 @@ export const removeTodoMutationOptions = () => {
 };
 
 const updateTodoServerFunction = createServerFn({ method: "POST" })
-  .inputValidator(updateTodoSchema)
+  .validator(updateTodoSchema)
   .handler(({ data }) => updateTodo(data));
 
 export const updateTodoMutationOptions = () => {
