@@ -38,6 +38,7 @@
     "lucide-react": "^1.17.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
+    "tailwind-variants": "^3.2.2",
     "tailwindcss": "^4.3.0",
     "valibot": "^1.4.1"
   },

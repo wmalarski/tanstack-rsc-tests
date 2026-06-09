@@ -1,7 +1,7 @@
 import * as v from "valibot";
 import { decode, type FormDataInfo } from "decode-formdata";
 
-export const decodeSchema = <T extends v.ObjectSchema<any, any>>(
+export const transformFormData = <T extends v.ObjectSchema<any, any>>(
   schema: T,
   info: FormDataInfo = {},
 ) => {

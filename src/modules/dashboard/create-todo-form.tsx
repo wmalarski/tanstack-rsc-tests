@@ -3,35 +3,35 @@ import { useState, type ComponentProps, type FunctionComponent } from "react";
 import { pushTodoMutationOptions } from "./options-factories";
 import * as v from "valibot";
 import { pushTodoSchema } from "./data-access";
-import { decodeSchema } from "#/integrations/forms/validation";
+import { transformFormData } from "#/integrations/forms/validation";
+import { SubmitButton } from "#/integrations/forms/submit-button";
 
 export const CreateTodoForm: FunctionComponent = () => {
   const mutation = useMutation(pushTodoMutationOptions());
 
   const [idCounter, setIdCounter] = useState(0);
 
-  const onSubmit: ComponentProps<"form">["onSubmit"] = (event) => {
-    event.preventDefault();
+  const onSubmit: ComponentProps<"form">["action"] = async (formData) => {
     setIdCounter((current) => current + 1);
 
-    const formData = new FormData(event.currentTarget);
-    const result = v.safeParse(decodeSchema(pushTodoSchema), formData);
+    const result = v.safeParse(transformFormData(pushTodoSchema), formData);
 
     if (!result.success) {
       return;
     }
 
-    mutation.mutate(result.output);
+    await mutation.mutateAsync(result.output);
   };
 
   return (
     <div>
-      <form onSubmit={onSubmit}>
+      <form action={onSubmit}>
         <input type="hidden" name="id" value={idCounter} />
         <label>
           New todo
           <input name="text" />
         </label>
+        <SubmitButton>Submit</SubmitButton>
       </form>
     </div>
   );
