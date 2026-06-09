@@ -7,5 +7,5 @@ export const TodoList: FunctionComponent = () => {
     getTodosListFragmentQueryOptions({ size: 5, start: 0 }),
   );
 
-  return <ul>{getTodosListFragmentQuery.data?.Renderable}</ul>;
+  return <ul>{getTodosListFragmentQuery.data}</ul>;
 };

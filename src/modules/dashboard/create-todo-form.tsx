@@ -20,19 +20,21 @@ export const CreateTodoForm: FunctionComponent = () => {
       return;
     }
 
-    await mutation.mutateAsync(result.output);
+    try {
+      await mutation.mutateAsync(result.output);
+    } catch (error) {
+      console.log("hello", error);
+    }
   };
 
   return (
-    <div>
-      <form action={onSubmit}>
-        <input type="hidden" name="id" value={idCounter} />
-        <label>
-          New todo
-          <input name="text" />
-        </label>
-        <SubmitButton>Submit</SubmitButton>
-      </form>
-    </div>
+    <form action={onSubmit}>
+      <input type="hidden" name="id" value={idCounter} />
+      <label>
+        New todo
+        <input name="text" />
+      </label>
+      <SubmitButton>Submit</SubmitButton>
+    </form>
   );
 };
